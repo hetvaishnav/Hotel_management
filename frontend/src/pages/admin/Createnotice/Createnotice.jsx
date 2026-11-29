@@ -17,7 +17,7 @@ const AddNoticeForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:3500/api/notice/addnotices', formData);
+      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/notice/addnotices`, formData);
       if(response.data.status==="pass"){
         console.log(response.data.message); // Handle success
         toast.success(response.data.message)

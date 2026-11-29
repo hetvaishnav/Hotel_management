@@ -24,7 +24,7 @@ const Login = () => {
 
     try {
       if (formData.role === "admin") {
-        const response = await axios.post("http://localhost:3500/api/admin/login", formData);
+        const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/admin/login`, formData);
         console.log(formData)
         console.log(response.data.status)
         if (response.data.status === "failed") {
@@ -37,7 +37,7 @@ const Login = () => {
           navigate("/admin")
         }
       }else if(formData.role === "student"){
-        const response = await axios.post("http://localhost:3500/api/student/login", formData);
+        const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/student/login`, formData);
         console.log(formData)
         console.log(response.data.status)
         if (response.data.status === "failed") {
@@ -49,7 +49,7 @@ const Login = () => {
         }
 
       }else if(formData.role === "warden"){
-        const response = await axios.post("http://localhost:3500/api/warden/login", formData);
+        const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/warden/login`, formData);
         if (response.data.status === "failed") {
           toast.error(response.data.message)
         }

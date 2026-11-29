@@ -12,7 +12,7 @@ const Studenthomepage = () => {
 
     const fetchNotices = async () => {
         try {
-            const response = await axios.get('http://localhost:3500/api/notice/allnotices');
+            const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/notice/allnotices`);
             setNotices(response.data);
         } catch (error) {
             console.error('Error fetching notices:', error);
@@ -21,7 +21,7 @@ const Studenthomepage = () => {
 
     const fetchMenus = async () => {
         try {
-            const response = await axios.get('http://localhost:3500/api/menu/getmenu');
+            const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/menu/getmenu`);
             const menus = response.data;
 
             // Get current date in 'YYYY-MM-DD' format

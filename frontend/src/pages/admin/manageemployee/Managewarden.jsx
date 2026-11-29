@@ -13,7 +13,7 @@ const Managewarden = () => {
 
   const fetchData = async () => {
     try {
-      const response = await axios.get("http://localhost:3500/api/warden/allwarden");
+      const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/warden/allwarden`);
       setEmployees(response.data);
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -22,7 +22,7 @@ const Managewarden = () => {
 
   const handleDelete = async (id) => {
     try {
-     const empdelete= await axios.delete(`http://localhost:3500/api/warden/delete/${id}`);
+     const empdelete= await axios.delete(`${import.meta.env.VITE_API_BASE_URL}/api/warden/delete/${id}`);
      console.log(empdelete.data.status)
       // Assuming you want to update the table after deletion
       if(empdelete.data.status==="pass"){

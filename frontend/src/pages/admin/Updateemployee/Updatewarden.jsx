@@ -26,7 +26,7 @@ const Updatewarden = () => {
         // Fetch employee data using employeeId
         const fetchEmployeeData = async () => {
             try {
-                const response = await axios.get(`http://localhost:3500/api/warden/managewarden/${id}`);
+                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/warden/managewarden/${id}`);
                 const wardenData = response.data;
                 // Set form data with employee data
                 setFormData(wardenData);
@@ -51,7 +51,7 @@ const Updatewarden = () => {
         e.preventDefault();
 
         try {
-            const response = await axios.put(`http://localhost:3500/api/warden/update/${id}`, formData);
+            const response = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/api/warden/update/${id}`, formData);
             const responseData = response.data;
             if (responseData.status === "pass") {
                 // Handle success, maybe redirect or show a success message

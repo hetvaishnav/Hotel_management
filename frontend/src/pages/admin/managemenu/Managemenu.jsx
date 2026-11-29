@@ -7,7 +7,7 @@ const Managemenu = () => {
     // Fetch all menus from server
     const fetchMenus = async () => {
         try {
-            const response = await axios.get('http://localhost:3500/api/menu/getmenu');
+            const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/menu/getmenu`);
             setMenus(response.data);
         } catch (error) {
             console.error('Error fetching menus:', error);
@@ -21,7 +21,7 @@ const Managemenu = () => {
     // Delete menu by ID
     const handleDelete = async (id) => {
         try {
-            await axios.delete(`http://localhost:3500/api/menu/getmenu/${id}`);
+            await axios.delete(`${import.meta.env.VITE_API_BASE_URL}/api/menu/getmenu/${id}`);
             // Update state after successful deletion
             setMenus(menus.filter(menu => menu._id !== id));
             toast.success("Menu Deleted succesfully")

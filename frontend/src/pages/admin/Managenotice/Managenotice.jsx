@@ -11,7 +11,7 @@ const ManageNotices = () => {
 
   const fetchNotices = async () => {
     try {
-      const response = await axios.get('http://localhost:3500/api/notice/allnotices');
+      const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/notice/allnotices`);
       setNotices(response.data);
     } catch (error) {
       console.error('Error fetching notices:', error);
@@ -26,7 +26,7 @@ const ManageNotices = () => {
   const handleDelete = async (id) => {
     // Handle delete action
     try {
-     const notedel= await axios.delete(`http://localhost:3500/api/notice/delete/${id}`);
+     const notedel= await axios.delete(`${import.meta.env.VITE_API_BASE_URL}/api/notice/delete/${id}`);
       fetchNotices(); // Fetch notices again after deletion
       if(notedel.data.status==="pass"){
         toast.success("Notice deleted successfully")

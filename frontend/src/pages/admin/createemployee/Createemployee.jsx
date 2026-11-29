@@ -23,7 +23,7 @@ const CreateEmployee = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post("http://localhost:3500/api/employee/register", formData);
+      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/employee/register`, formData);
       if (response.data.status === 'pass') {
         console.log('Employee data submitted successfully');
         toast.success("created succesfull");

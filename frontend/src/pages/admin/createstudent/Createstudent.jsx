@@ -21,7 +21,7 @@ const Createstudent = () => {
   useEffect(() => {
     const fetchRooms = async () => {
       try {
-        const response = await axios.get('http://localhost:3500/api/room/getrooms'); // Adjust the endpoint as necessary
+        const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/room/getrooms`); // Adjust the endpoint as necessary
         setRooms(response.data);
       } catch (error) {
         console.error('Error fetching rooms:', error);
@@ -37,7 +37,7 @@ const Createstudent = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:3500/api/student/register', formData);
+      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/student/register`, formData);
       toast.success("Register succesfully")
       // Handle success (e.g., redirect, clear form, etc.)
     } catch (error) {

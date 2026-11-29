@@ -22,7 +22,7 @@ const Managestudent = () => {
 
   const fetchStudents = async () => {
     try {
-      const response = await axios.get('http://localhost:3500/api/student/getstudents');
+      const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/student/getstudents`);
       setStudents(response.data);
     } catch (error) {
       console.error('Error fetching students:', error);
@@ -31,7 +31,7 @@ const Managestudent = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:3500/api/student/students/${id}`);
+      await axios.delete(`${import.meta.env.VITE_API_BASE_URL}/api/student/students/${id}`);
       setStudents(students.filter(student => student._id !== id));
     } catch (error) {
       console.error('Error deleting student:', error);
@@ -50,7 +50,7 @@ const Managestudent = () => {
   const handleUpdate = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.put(`http://localhost:3500/api/student/ustudents/${editMode}`, formData);
+      const response = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/api/student/ustudents/${editMode}`, formData);
       setStudents(students.map(student => (student._id === editMode ? response.data : student)));
       setEditMode(null);
       setFormData({

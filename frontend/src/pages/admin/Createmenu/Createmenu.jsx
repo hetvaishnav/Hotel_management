@@ -22,7 +22,7 @@ const CreateMenu = () => {
     const handleSubmit = async (event) => {
         event.preventDefault();
         try {
-            await axios.post('http://localhost:3500/api/menu/addmenu', { date, meals });
+            await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/menu/addmenu`, { date, meals });
             alert('Menu added successfully');
         } catch (error) {
             console.error('Error adding menu:', error);
