@@ -1,0 +1,5 @@
+.env
+.dockerignore
+dockerfile
+docker-compose.yml
+./frontend/ngix.conf
