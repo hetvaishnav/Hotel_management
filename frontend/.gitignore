@@ -23,3 +23,6 @@ nginx.conf
 *.njsproj
 *.sln
 *.sw?
+
+dist/
+build/

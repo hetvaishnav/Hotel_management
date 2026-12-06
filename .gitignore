@@ -3,3 +3,5 @@
 dockerfile
 docker-compose.yml
 ./frontend/ngix.conf
+dist/
+build/
