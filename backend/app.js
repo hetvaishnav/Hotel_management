@@ -17,7 +17,8 @@ dbconnect();
 
 //corspolicy
 var corsOptions = {
-  origin: `http://localhost:5173`,
+  origin: ["http://localhost:5173",
+        "http://3.110.165.159"],
   methods:"GET,POST,PUT,DELETE,CATCH",
   credentials:true,
   optionsSuccessStatus: 200 // some legacy browsers (IE11, various SmartTVs) choke on 204
